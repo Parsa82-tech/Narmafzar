@@ -1,5 +1,5 @@
 library(readxl)
-data_path <- "D:/University/نرم افزار ریاضی/تمرین/Crabs.xlsx"
+data_path <- "Crabs.xlsx"
 crb_data <- read_xlsx(data_path)
 
 crb_data$C <- factor(crb_data$C)
