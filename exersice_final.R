@@ -63,3 +63,8 @@ optimize_result <- nlminb(start = theta0, objective = nloglik_loglinear,
                           data = crb_data, lower = -Inf, upper = Inf)
 
 print(optimize_result)
+
+model_glm <- glm(crb_data$Sa ~ crb_data$C + crb_data$S + crb_data$W+
+ crb_data$Wt, data = train_data, family = poisson(link = 'log'))
+
+summary(model_glm)
