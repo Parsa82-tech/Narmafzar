@@ -11,7 +11,6 @@ n <- nrow(crb_data)
 train_idx <- sample(1:n, floor(0.8 * n))
 train_data <- crb_data[train_idx, ]
 test_data <- crb_data[-train_idx, ]
-#  barplot(table(df$Sa))
 
 crb_data$C2 <- ifelse(crb_data$C == 2, 1, 0)
 crb_data$C3 <- ifelse(crb_data$C == 3, 1, 0)
@@ -40,9 +39,7 @@ nloglik_loglinear <- function(theta, data) {
     beta7 * data$Wt
 
   lambda <- exp(eta)
-
   log_likelihoods <- dpois(x = data$Sa, lambda = lambda, log = TRUE)
-
   neg_log_likelihoods <- -sum(log_likelihoods)
 
 return(neg_log_likelihoods)
@@ -50,18 +47,13 @@ return(neg_log_likelihoods)
 
 initial_tehta <- rep(0, 8)
 initial_null <- nloglik_loglinear(theta = initial_tehta, data = crb_data)
-print(initial_null)
-
 beta0_start <- log(mean(crb_data$Sa))
-other_beta_start <- rep(0, 7)
-
+another_beta_start <- rep(0, 7)
 theta0 <- c(beta0_start, other_beta_start)
-
 print(theta0)
 
 optimize_result <- nlminb(start = theta0, objective = nloglik_loglinear,
                           data = crb_data, lower = -Inf, upper = Inf)
-
 print(optimize_result)
 
 model_glm <- glm(crb_data$Sa ~ crb_data$C + crb_data$S + crb_data$W+
